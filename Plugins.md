@@ -138,7 +138,7 @@
   * `optional`
 * `data-eu-max`: 최대값
   * `optional`
-* `data-eu-decimals`: 소숫점 아래 자리 수
+* `data-eu-decimal`: 소숫점 아래 자리 수
   * `optional`
   * defalut: `0`
 * 이벤트
