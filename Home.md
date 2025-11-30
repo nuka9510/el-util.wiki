@@ -12,25 +12,21 @@ npm i @nuka9510/el-util
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/@nuka9510/el-util/dist/js/index.min.js"> </script>
-<script src="https://cdn.jsdelivr.net/npm/@nuka9510/el-util/dist/js/plugin/index.min.js"> </script>
 ```
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/@nuka9510/el-util@latest/dist/js/index.min.js"> </script>
-<script src="https://cdn.jsdelivr.net/npm/@nuka9510/el-util@latest/dist/js/plugin/index.min.js"> </script>
 ```
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/@nuka9510/el-util@<specific-version>/dist/js/index.min.js"> </script>
-<script src="https://cdn.jsdelivr.net/npm/@nuka9510/el-util@<specific-version>/dist/js/plugin/index.min.js"> </script>
 ```
 
 ```html
 <script type="importmap">
   {
     "imports": {
-      "@nuka9510/el-util": "https://cdn.jsdelivr.net/npm/@nuka9510/el-util/dist/esm/index.min.mjs",
-      "@nuka9510/el-util/plugin": "https://cdn.jsdelivr.net/npm/@nuka9510/el-util/dist/esm/plugin/index.min.mjs"
+      "@nuka9510/el-util": "https://cdn.jsdelivr.net/npm/@nuka9510/el-util/dist/esm/index.min.mjs"
     }
   }
 </script>
@@ -40,8 +36,7 @@ npm i @nuka9510/el-util
 <script type="importmap">
   {
     "imports": {
-      "@nuka9510/el-util": "https://cdn.jsdelivr.net/npm/@nuka9510/el-util@latest/dist/esm/index.min.mjs",
-      "@nuka9510/el-util/plugin": "https://cdn.jsdelivr.net/npm/@nuka9510/el-util@latest/dist/esm/plugin/index.min.mjs"
+      "@nuka9510/el-util": "https://cdn.jsdelivr.net/npm/@nuka9510/el-util@latest/dist/esm/index.min.mjs"
     }
   }
 </script>
@@ -51,8 +46,7 @@ npm i @nuka9510/el-util
 <script type="importmap">
   {
     "imports": {
-      "@nuka9510/el-util": "https://cdn.jsdelivr.net/npm/@nuka9510/el-util@<specific-version>/dist/esm/index.min.mjs",
-      "@nuka9510/el-util/plugin": "https://cdn.jsdelivr.net/npm/@nuka9510/el-util@<specific-version>/dist/esm/plugin/index.min.mjs"
+      "@nuka9510/el-util": "https://cdn.jsdelivr.net/npm/@nuka9510/el-util@<specific-version>/dist/esm/index.min.mjs"
     }
   }
 </script>
@@ -66,24 +60,20 @@ npm i @nuka9510/el-util
 
 ```js
 elUtil.Common;
-elUtilPlugin.UtilAction;
 ```
 
 * mjs
 
 ```js
 import { Common } from "@nuka9510/el-util";
-import { UtilAction } from "@nuka9510/el-util/plugin";
 ```
 
 * cjs
 
 ```js
-const elUtil = require('@nuka9510/el-util'),
-elUtilPlugin = require('@nuka9510/el-util/plugin');
+const elUtil = require('@nuka9510/el-util');
 
 elUtil.Common;
-elUtilPlugin.UtilAction;
 ```
 
 ---
@@ -111,27 +101,6 @@ elUtilPlugin.UtilAction;
 
 ---
 
-## [Plugins](https://github.com/nuka9510/el-util/wiki/Plugins)
-
-* **[Interfaces](https://github.com/nuka9510/el-util/wiki/Plugins#interfaces)**
-  * [ChildCloseEvent](https://github.com/nuka9510/el-util/wiki/Plugins#childcloseevent)
-  * [ChildCloseEventOption](https://github.com/nuka9510/el-util/wiki/Plugins#childcloseeventoption)
-  * [ChildCloseEventDetail](https://github.com/nuka9510/el-util/wiki/Plugins#childcloseeventdetail)
-  * [plugin](https://github.com/nuka9510/el-util/wiki/Plugins#plugin)
-* **[Classes](https://github.com/nuka9510/el-util/wiki/Plugins#classes)**
-  * [UtilAction](https://github.com/nuka9510/el-util/wiki/Plugins#utilaction)
-    * [Static Methods](https://github.com/nuka9510/el-util/wiki/Plugins#static-methods)
-* **[Actions](https://github.com/nuka9510/el-util/wiki/Plugins#actions)**
-  * [sub-select](https://github.com/nuka9510/el-util/wiki/Plugins#sub-select)
-  * [check-all](https://github.com/nuka9510/el-util/wiki/Plugins#check-all)
-  * [win-open](https://github.com/nuka9510/el-util/wiki/Plugins#win-open)
-  * [win-close](https://github.com/nuka9510/el-util/wiki/Plugins#win-close)
-  * [number-only](https://github.com/nuka9510/el-util/wiki/Plugins#number-only)
-  * [clipboard](https://github.com/nuka9510/el-util/wiki/Plugins#clipboard)
-  * [check](https://github.com/nuka9510/el-util/wiki/Plugins#check)
-
----
-
 ## Example
 
 ```
@@ -144,8 +113,7 @@ elUtilPlugin.UtilAction;
 * `js/index.mjs`
 
 ```js
-import { Common, Interceptor, Plugin } from "@nuka9510/el-util";
-import { UtilAction } from "@nuka9510/el-util/plugin";
+import { Common, Interceptor } from "@nuka9510/el-util";
 
 class Index extends Common {
   get action() {
@@ -158,8 +126,6 @@ class Index extends Common {
 
   constructor() {
     super();
-
-    Plugin.append(UtilAction.plugin(this));
 
     Interceptor.append({
       action: 'test-click',
@@ -192,20 +158,11 @@ new Index();
 </head>
 <body>
   <button type="button" data-eu-action="test-click"> test-click </button>
-  <button type="button" data-eu-action="test-click">
-    <span> test-click </span>
-  </button>
-  <div style="display: flex;">
-    <input type="checkbox" data-eu-action="check-all" data-eu-target="test">
-    <input type="checkbox" data-eu-name="test">
-    <input type="checkbox" data-eu-name="test">
-  </div>
 </body>
 <script type="importmap">
   {
     "imports": {
-      "@nuka9510/el-util": "https://cdn.jsdelivr.net/npm/@nuka9510/el-util/dist/esm/index.min.mjs",
-      "@nuka9510/el-util/plugin": "https://cdn.jsdelivr.net/npm/@nuka9510/el-util/dist/esm/plugin/index.min.mjs"
+      "@nuka9510/el-util": "https://cdn.jsdelivr.net/npm/@nuka9510/el-util/dist/esm/index.min.mjs"
     }
   }
 </script>
