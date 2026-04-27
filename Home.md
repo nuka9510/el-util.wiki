@@ -128,7 +128,7 @@ class Index extends Common {
     super();
 
     Interceptor.append({
-      action: 'test-click',
+      action: ['test-click'],
       preHandle: (ev, target, common) => {
         console.debug(ev, target, common);
 
